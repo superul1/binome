@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14201a">
+<title>Console BINÔME</title>
+<style>
+  :root {
+    --fond: #14201a; --cuir: #1d2b23; --cuir2: #243429;
+    --laiton: #c9a24a; --laiton-clair: #e7c977; --laiton-fonce: #7d6125;
+    --ivoire: #efe4c8; --gris: #a89f88; --rouge: #c8412f; --vert: #5fae63;
+    --bleu: #4f86c6; --jaune: #e2bf3d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fond); color: var(--ivoire);
+    font-family: Georgia, "Times New Roman", serif; line-height: 1.35;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; margin: 8px 0 14px; }
+  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .12em; color: var(--laiton-clair); }
+  header p { margin: 2px 0 0; color: var(--gris); font-style: italic; font-size: .92rem; }
+  .plaque {
+    background: linear-gradient(180deg, var(--cuir2), var(--cuir));
+    border: 2px solid var(--laiton-fonce); border-radius: 10px; padding: 14px;
+    box-shadow: inset 0 0 0 1px rgba(231, 201, 119, .25), 0 4px 14px rgba(0, 0, 0, .35);
+    margin-bottom: 14px; position: relative;
+  }
+  .plaque::before, .plaque::after {
+    content: ""; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--laiton-clair), var(--laiton-fonce));
+  }
+  .plaque::before { left: 7px; } .plaque::after { right: 7px; }
+  h2 { margin: 0 0 8px; font-size: 1.02rem; letter-spacing: .1em; color: var(--laiton-clair); text-transform: uppercase; }
+  button {
+    font: inherit; color: #20180a; cursor: pointer; border: 1px solid var(--laiton-fonce); border-radius: 8px;
+    padding: 10px 16px; background: linear-gradient(180deg, var(--laiton-clair), var(--laiton));
+    box-shadow: 0 2px 0 var(--laiton-fonce); font-weight: bold;
+  }
+  button.discret { background: transparent; color: var(--laiton-clair); box-shadow: none; }
+  button:active { transform: translateY(1px); box-shadow: none; }
+  .ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .etat-co { font-size: .92rem; color: var(--gris); }
+  .voyant {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;
+    background: #3a3a33; box-shadow: inset 0 0 2px #000;
+  }
+  .voyant.on { background: radial-gradient(circle at 35% 35%, #c9ffb8, var(--vert)); box-shadow: 0 0 8px var(--vert); }
+  .voyant.off { background: radial-gradient(circle at 35% 35%, #ffb3a6, var(--rouge)); box-shadow: 0 0 6px var(--rouge); }
+  .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: .95rem; }
+  .compteur { text-align: center; }
+  .chrono { font-size: 3.4rem; font-variant-numeric: tabular-nums; letter-spacing: .06em; color: var(--laiton-clair);
+            text-shadow: 0 0 12px rgba(231, 201, 119, .35); font-family: "Courier New", monospace; font-weight: bold; }
+  .barre { height: 10px; border-radius: 5px; background: #0d1511; border: 1px solid var(--laiton-fonce); overflow: hidden; }
+  .barre > div { height: 100%; background: linear-gradient(90deg, var(--laiton-fonce), var(--laiton-clair)); width: 0%; transition: width .4s; }
+  .statut { display: inline-block; margin: 8px 0 4px; padding: 3px 12px; border-radius: 12px; border: 1px solid var(--laiton-fonce);
+            letter-spacing: .1em; font-size: .9rem; }
+  .statut.jeu { color: var(--laiton-clair); } .statut.boom { color: #fff; background: var(--rouge); }
+  .statut.gagne { color: #10200f; background: var(--vert); }
+  .erreurs { margin-top: 6px; }
+  .erreurs .lampe { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin: 0 4px;
+                    border: 2px solid var(--laiton-fonce); background: #2a1512; }
+  .erreurs .lampe.allumee { background: radial-gradient(circle at 35% 35%, #ffd0c4, var(--rouge)); box-shadow: 0 0 10px var(--rouge); }
+  .module { border-top: 1px solid rgba(231, 201, 119, .2); padding: 10px 0; }
+  .module:first-of-type { border-top: 0; padding-top: 0; }
+  .module .tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .module .nom { font-weight: bold; letter-spacing: .08em; }
+  .badge { font-size: .8rem; padding: 2px 9px; border-radius: 10px; border: 1px solid var(--laiton-fonce); color: var(--gris); white-space: nowrap; }
+  .badge.ok { color: #10200f; background: var(--vert); border-color: var(--vert); }
+  .direct { color: var(--gris); font-size: .9rem; margin-top: 4px; }
+  .solution { margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: rgba(0, 0, 0, .25);
+              border-left: 3px solid var(--laiton); font-size: .95rem; }
+  .cache .solution { filter: blur(7px); user-select: none; }
+  .puce { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: .85rem; font-weight: bold; color: #111; margin: 1px 2px; }
+  .ROUGE { background: var(--rouge); color: #fff; } .BLEU { background: var(--bleu); color: #fff; }
+  .VERT { background: var(--vert); } .JAUNE { background: var(--jaune); }
+  .levier { display: inline-block; width: 26px; text-align: center; font-weight: bold; padding: 2px 0; border-radius: 4px;
+            border: 1px solid var(--laiton-fonce); margin-right: 3px; }
+  .levier.H { background: var(--laiton); color: #20180a; }
+  .symbole { display: inline-grid; grid-template-columns: repeat(8, 7px); gap: 1px; vertical-align: middle; margin-right: 8px;
+             background: #0d0f0c; padding: 3px; border-radius: 3px; }
+  .symbole i { width: 7px; height: 7px; background: #2b1714; border-radius: 1px; }
+  .symbole i.on { background: #ff6a4d; box-shadow: 0 0 3px #ff6a4d; }
+  .manche.faite { opacity: .45; text-decoration: line-through; }
+  .manche.courante { color: var(--laiton-clair); font-weight: bold; }
+  .aide { font-size: .88rem; color: var(--gris); }
+  .alerte { color: #ffcfc4; background: rgba(200, 65, 47, .2); border: 1px solid var(--rouge); border-radius: 8px; padding: 10px; }
+  footer { text-align: center; color: var(--gris); font-size: .8rem; margin: 18px 0 8px; }
+  @media (max-width: 430px) { .chrono { font-size: 2.7rem; } .machines { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>BINÔME</h1>
+    <p>Console du maître du jeu · Manufacture Binôme</p>
+  </header>
+
+  <section class="plaque">
+    <h2>Liaison</h2>
+    <div class="ligne">
+      <button id="btnConnecter">Se connecter en Bluetooth</button>
+      <button id="btnDemo" class="discret">Démo sans machine</button>
+      <span id="infoCo" class="etat-co">Pas connecté.</span>
+    </div>
+    <div id="navigateur" class="alerte" hidden>
+      Ce navigateur ne sait pas se connecter en Bluetooth.<br>
+      Android : <b>Chrome</b>. PC : <b>Chrome</b> ou <b>Edge</b>. iPhone : appli gratuite <b>Bluefy</b>.<br>
+      Le mode démo marche partout.
+    </div>
+    <div class="machines">
+      <div><span id="vA" class="voyant"></span>Machine A (le Noyau)</div>
+      <div><span id="vB" class="voyant"></span>Machine B (le Terminal)</div>
+    </div>
+    <div id="infoGraine" class="aide" style="margin-top:6px"></div>
+  </section>
+
+  <section class="plaque compteur">
+    <div id="statut" class="statut">EN ATTENTE</div>
+    <div id="chrono" class="chrono">--:--</div>
+    <div class="barre"><div id="barre"></div></div>
+    <div class="erreurs" id="erreurs"></div>
+    <div id="phrase" class="aide" style="margin-top:6px">Sur la machine A, touche # pour lancer une partie.</div>
+  </section>
+
+  <section class="plaque" id="modules">
+    <div class="ligne" style="justify-content:space-between; margin-bottom:6px">
+      <h2 style="margin:0">Les 5 modules</h2>
+      <button id="btnSolutions" class="discret">Montrer les solutions</button>
+    </div>
+    <div id="listeModules"></div>
+  </section>
+
+  <footer>Les solutions sont recalculées par la machine à partir de la graine de la partie.</footer>
+</main>
+
+<script>
+"use strict";
+// Identifiants Bluetooth : les memes que dans Pont_Radio_ESP32.ino
+const SERVICE = "b1a0e5e0-7a1e-4d3c-9b1e-42494e4f4d45";
+const C_ETAT = "b1a0e5e1-7a1e-4d3c-9b1e-42494e4f4d45";
+const C_PARTIE = "b1a0e5e2-7a1e-4d3c-9b1e-42494e4f4d45";
+
+// Les 8 symboles de la matrice (copie de regles.h)
+const SYMBOLES = {
+  eclair: [0x0C, 0x18, 0x30, 0x7E, 0x0C, 0x18, 0x30, 0x60], coeur: [0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18, 0x00],
+  crane: [0x7E, 0xFF, 0x99, 0x99, 0xE7, 0x7E, 0x5A, 0x3C], sablier: [0xFF, 0x7E, 0x3C, 0x18, 0x18, 0x24, 0x42, 0xFF],
+  cle: [0x38, 0x44, 0x44, 0x38, 0x10, 0x18, 0x10, 0x1C], etoile: [0x18, 0x18, 0xFF, 0x7E, 0x3C, 0x7E, 0x66, 0xC3],
+  maison: [0x18, 0x3C, 0x7E, 0xFF, 0x42, 0x5A, 0x5A, 0x7E], poisson: [0x00, 0x1C, 0xBE, 0xFD, 0xFF, 0xBE, 0x1C, 0x00],
+};
+const NOMS_SYMBOLES = { eclair: "éclair", coeur: "cœur", crane: "crâne", sablier: "sablier", cle: "clé",
+                        etoile: "étoile", maison: "maison", poisson: "poisson" };
+const MODULES = ["CÂBLAGE", "DISJONCTEURS", "RADIO", "BADGES", "SYNCHRO"];
+const ETATS = [["EN ATTENTE", ""], ["EN JEU", "jeu"], ["BOOM !", "boom"], ["DÉSAMORCÉE !", "gagne"]];
+const LECTEURS = ["I", "II", "III"];
+
+let etat = null, partie = null, solutionsVisibles = false;
+let appareil = null, cEtat = null, cPartie = null, demo = null;
+let file = Promise.resolve();
+const $ = (id) => document.getElementById(id);
+const deux = (n) => String(n).padStart(2, "0");
+const puce = (c) => `<span class="puce ${c}">${c}</span>`;
+
+// ------------------------------------------------------------ affichage
+function dessinerSymbole(nom) {
+  const lignes = SYMBOLES[nom] || [];
+  let h = '<span class="symbole">';
+  for (const l of lignes) for (let c = 0; c < 8; c++) h += `<i class="${(l & (0x80 >> c)) ? "on" : ""}"></i>`;
+  return h + "</span>";
+}
+
+function afficher() {
+  const duree = partie && partie.duree ? partie.duree : 360;
+  const maxErr = partie && partie.maxErr ? partie.maxErr : 3;
+  $("vA").className = "voyant " + (etat ? (etat.a ? "on" : "off") : "");
+  $("vB").className = "voyant " + (etat ? (etat.b ? "on" : "off") : "");
+  if (etat) {
+    const [txt, cls] = ETATS[etat.e] || ETATS[0];
+    $("statut").textContent = txt;
+    $("statut").className = "statut " + cls;
+    $("chrono").textContent = etat.e === 0 ? "--:--" : `${deux(Math.floor(etat.s / 60))}:${deux(etat.s % 60)}`;
+    $("barre").style.width = (etat.e === 0 ? 0 : 100 * etat.s / duree) + "%";
+    let e = "";
+    for (let i = 0; i < maxErr; i++) e += `<span class="lampe ${i < etat.err ? "allumee" : ""}" title="erreur ${i + 1}"></span>`;
+    $("erreurs").innerHTML = e;
+    let phrase = "Sur la machine A, touche # pour lancer une partie.";
+    if (etat.e === 1) phrase = `${etat.err} erreur${etat.err > 1 ? "s" : ""} sur ${maxErr} · ${compter(etat.m)} module(s) sur 5 désamorcés`;
+    if (etat.e === 2) phrase = "La bombe a explosé. Touche # sur A pour rejouer.";
+    if (etat.e === 3) phrase = "Bravo ! Les 5 modules sont désamorcés.";
+    if (etat.e === 1 && etat.b && etat.gb !== etat.g) phrase += " · ⚠ la machine B n'est pas encore sur cette partie";
+    $("phrase").textContent = phrase;
+    $("infoGraine").textContent = etat.g ? `Partie n° ${etat.g}` : "";
+  }
+  afficherModules();
+}
+
+function compter(m) { let n = 0; for (let i = 0; i < 5; i++) if (m & (1 << i)) n++; return n; }
+
+function afficherModules() {
+  const m = etat ? etat.m : 0;
+  const p = partie && partie.g ? partie : null;
+  const blocs = [];
+  for (let i = 0; i < 5; i++) {
+    const fait = !!(m & (1 << i));
+    let direct = "", sol = "";
+    if (i === 0) {
+      direct = "A voit un symbole sur la matrice ; B trouve dans son catalogue les prises à relier.";
+      if (p) sol = `${dessinerSymbole(p.sym)}symbole <b>${NOMS_SYMBOLES[p.sym] || p.sym}</b> → relier ` +
+                   p.cab.map(([a, b]) => `<b>${a}–${b}</b>`).join(" · ");
+    } else if (i === 1) {
+      direct = "A lit la tension sur l'écran ; B donne la ligne du tableau (H = levier en haut).";
+      if (p) sol = `tension <b>${p.v} V</b> → ` +
+                   [...p.disj].map((c, k) => `<span class="levier ${c}">${c}</span>`).join("") +
+                   ` <span class="aide">(disjoncteurs I à IV)</span>`;
+    } else if (i === 2) {
+      direct = etat && etat.b ? `Signal radio en direct : <b>${etat.sig} %</b>` + (etat.ver ? " · <b>verrouillé</b>, le code s'affiche sur B" : "")
+                              : "B tourne les 2 boutons, A guide avec l'aiguille, puis tape le code.";
+      if (p) sol = `potar 1 → <b>${p.p1}</b> · potar 2 → <b>${p.p2}</b> · code à taper sur A : <b>${p.code}</b> puis #`;
+    } else if (i === 3) {
+      direct = "A annonce les 3 couleurs qui clignotent ; B pose les badges.";
+      if (p) sol = `flashs : ${p.flash.map(puce).join(" ")}<br>` +
+                   p.lect.map((c, k) => `lecteur ${LECTEURS[k]} → ${puce(c)}`).join(" · ");
+    } else {
+      const n = etat ? etat.syn : 0;
+      direct = `Manches réussies : <b>${n} / 3</b>. B crie « TOP » quand le curseur entre dans la zone.`;
+      if (p) sol = p.syn.map(([c, z], k) =>
+        `<span class="manche ${k < n ? "faite" : (k === n ? "courante" : "")}">manche ${k + 1} : ${puce(c)} vers ${z} %</span>`).join("<br>");
+    }
+    blocs.push(`<div class="module">
+      <div class="tete"><span class="nom">${i + 1}. ${MODULES[i]}</span>
+        <span class="badge ${fait ? "ok" : ""}">${fait ? "✓ désamorcé" : "en cours"}</span></div>
+      <div class="direct">${direct}</div>
+      <div class="solution">${sol || "<span class='aide'>Solution : en attente d'une partie.</span>"}</div>
+    </div>`);
+  }
+  $("listeModules").innerHTML = blocs.join("");
+  $("modules").classList.toggle("cache", !solutionsVisibles);
+}
+
+// ------------------------------------------------------------ Bluetooth
+function enFile(tache) {           // une seule operation Bluetooth a la fois
+  file = file.then(tache).catch((e) => console.warn(e));
+  return file;
+}
+
+function recu(type, dv) {
+  const texte = new TextDecoder().decode(dv);
+  try {
+    const obj = JSON.parse(texte);
+    if (type === "etat") etat = obj; else partie = obj;
+    afficher();
+  } catch (e) {
+    // notification coupee (message trop long) : on relit la valeur complete
+    enFile(() => (type === "etat" ? cEtat : cPartie).readValue());
+  }
+}
+
+async function connecter() {
+  arreterDemo();
+  if (!navigator.bluetooth) { $("navigateur").hidden = false; return; }
+  try {
+    $("infoCo").textContent = "Recherche de « BINOME »…";
+    appareil = await navigator.bluetooth.requestDevice({
+      filters: [{ services: [SERVICE] }, { name: "BINOME" }], optionalServices: [SERVICE] });
+    appareil.addEventListener("gattserverdisconnected", deconnecte);
+    await ouvrir();
+  } catch (e) {
+    $("infoCo").textContent = "Connexion annulée ou impossible (" + e.message + ").";
+  }
+}
+
+async function ouvrir() {
+  $("infoCo").textContent = "Connexion…";
+  const serveur = await appareil.gatt.connect();
+  const service = await serveur.getPrimaryService(SERVICE);
+  cEtat = await service.getCharacteristic(C_ETAT);
+  cPartie = await service.getCharacteristic(C_PARTIE);
+  cEtat.addEventListener("characteristicvaluechanged", (ev) => recu("etat", ev.target.value));
+  cPartie.addEventListener("characteristicvaluechanged", (ev) => recu("partie", ev.target.value));
+  await enFile(() => cPartie.readValue());
+  await enFile(() => cEtat.readValue());
+  await enFile(() => cPartie.startNotifications());
+  await enFile(() => cEtat.startNotifications());
+  $("infoCo").textContent = "Connecté à « " + (appareil.name || "BINOME") + " ».";
+  $("btnConnecter").textContent = "Se reconnecter";
+}
+
+async function deconnecte() {
+  $("infoCo").textContent = "Liaison perdue, nouvel essai…";
+  for (let essai = 0; essai < 5 && appareil; essai++) {
+    try { await new Promise((r) => setTimeout(r, 1500)); await ouvrir(); return; } catch (e) { /* on reessaie */ }
+  }
+  $("infoCo").textContent = "Déconnecté. Appuie sur « Se reconnecter ».";
+  if (etat) { etat.a = 0; etat.b = 0; afficher(); }
+}
+
+// ------------------------------------------------------------ mode demo
+function arreterDemo() { if (demo) { clearInterval(demo); demo = null; $("btnDemo").textContent = "Démo sans machine"; } }
+
+function lancerDemo() {
+  if (demo) { arreterDemo(); return; }
+  partie = { g: 2718281, duree: 360, maxErr: 3, sym: "crane", cab: [[1, 5], [2, 7], [3, 8], [4, 6]], v: 217, disj: "HBHB",
+             p1: 37, p2: 62, code: "4719", flash: ["VERT", "ROUGE", "BLEU"], lect: ["ROUGE", "VERT", "BLEU"],
+             syn: [["BLEU", 37], ["ROUGE", 62], ["VERT", 18]] };
+  let t = 0;
+  demo = setInterval(() => {
+    t++;
+    const s = Math.max(0, 360 - t * 3);
+    const m = (t > 12 ? 1 : 0) | (t > 30 ? 2 : 0) | (t > 55 ? 4 : 0) | (t > 70 ? 8 : 0) | (t > 90 ? 16 : 0);
+    etat = { a: 1, b: 1, g: 2718281, gb: 2718281, e: t > 90 ? 3 : 1, s, err: t > 40 ? 1 : 0, m,
+             sig: Math.min(100, 20 + t * 2), ver: t > 52 ? 1 : 0, bad: t > 70 ? 1 : 0, syn: Math.min(3, Math.floor((t - 72) / 6)) < 0 ? 0 : Math.min(3, Math.floor((t - 72) / 6)), eb: 0 };
+    afficher();
+    if (t > 100) t = 0;
+  }, 400);
+  $("btnDemo").textContent = "Arrêter la démo";
+  $("infoCo").textContent = "Mode démo : fausse partie, juste pour voir.";
+}
+
+$("btnConnecter").addEventListener("click", connecter);
+$("btnDemo").addEventListener("click", lancerDemo);
+$("btnSolutions").addEventListener("click", () => {
+  solutionsVisibles = !solutionsVisibles;
+  $("btnSolutions").textContent = solutionsVisibles ? "Cacher les solutions" : "Montrer les solutions";
+  afficherModules();
+});
+if (!navigator.bluetooth) $("navigateur").hidden = false;
+afficher();
+</script>
+</body>
+</html>
