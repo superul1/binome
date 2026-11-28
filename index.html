@@ -10,84 +10,128 @@
     --fond: #14201a; --cuir: #1d2b23; --cuir2: #243429;
     --laiton: #c9a24a; --laiton-clair: #e7c977; --laiton-fonce: #7d6125;
     --ivoire: #efe4c8; --gris: #a89f88; --rouge: #c8412f; --vert: #5fae63;
-    --bleu: #4f86c6; --jaune: #e2bf3d;
+    --bleu: #4f86c6; --jaune: #e2bf3d; --eqA: #e0a050; --eqB: #63b4c9;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--fond); color: var(--ivoire);
-    font-family: Georgia, "Times New Roman", serif; line-height: 1.35;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 16px; }
-  header { text-align: center; margin: 8px 0 14px; }
-  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .12em; color: var(--laiton-clair); }
+  body { margin: 0; background: var(--fond); color: var(--ivoire); font-family: Georgia, "Times New Roman", serif; line-height: 1.35; }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 16px 16px; }
+  header { text-align: center; padding: 14px 0 8px; }
+  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .14em; color: var(--laiton-clair); }
   header p { margin: 2px 0 0; color: var(--gris); font-style: italic; font-size: .92rem; }
-  .plaque {
-    background: linear-gradient(180deg, var(--cuir2), var(--cuir));
-    border: 2px solid var(--laiton-fonce); border-radius: 10px; padding: 14px;
-    box-shadow: inset 0 0 0 1px rgba(231, 201, 119, .25), 0 4px 14px rgba(0, 0, 0, .35);
-    margin-bottom: 14px; position: relative;
-  }
-  .plaque::before, .plaque::after {
-    content: ""; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, var(--laiton-clair), var(--laiton-fonce));
-  }
+  .plaque { background: linear-gradient(180deg, var(--cuir2), var(--cuir)); border: 2px solid var(--laiton-fonce);
+            border-radius: 10px; padding: 14px; margin-bottom: 14px; position: relative;
+            box-shadow: inset 0 0 0 1px rgba(231, 201, 119, .25), 0 4px 14px rgba(0, 0, 0, .35); }
+  .plaque::before, .plaque::after { content: ""; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, var(--laiton-clair), var(--laiton-fonce)); }
   .plaque::before { left: 7px; } .plaque::after { right: 7px; }
-  h2 { margin: 0 0 8px; font-size: 1.02rem; letter-spacing: .1em; color: var(--laiton-clair); text-transform: uppercase; }
-  button {
-    font: inherit; color: #20180a; cursor: pointer; border: 1px solid var(--laiton-fonce); border-radius: 8px;
-    padding: 10px 16px; background: linear-gradient(180deg, var(--laiton-clair), var(--laiton));
-    box-shadow: 0 2px 0 var(--laiton-fonce); font-weight: bold;
-  }
+  h2 { margin: 0 0 10px; font-size: 1.02rem; letter-spacing: .1em; color: var(--laiton-clair); text-transform: uppercase; }
+  h3 { margin: 0 0 6px; font-size: .95rem; letter-spacing: .08em; }
+  button { font: inherit; color: #20180a; cursor: pointer; border: 1px solid var(--laiton-fonce); border-radius: 8px;
+           padding: 9px 14px; background: linear-gradient(180deg, var(--laiton-clair), var(--laiton)); box-shadow: 0 2px 0 var(--laiton-fonce); font-weight: bold; }
   button.discret { background: transparent; color: var(--laiton-clair); box-shadow: none; }
   button:active { transform: translateY(1px); box-shadow: none; }
   .ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .etat-co { font-size: .92rem; color: var(--gris); }
-  .voyant {
-    display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;
-    background: #3a3a33; box-shadow: inset 0 0 2px #000;
-  }
+  .aide { font-size: .88rem; color: var(--gris); }
+  .alerte { color: #ffcfc4; background: rgba(200, 65, 47, .2); border: 1px solid var(--rouge); border-radius: 8px; padding: 10px; margin-top: 10px; }
+  .voyant { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: #3a3a33; box-shadow: inset 0 0 2px #000; }
   .voyant.on { background: radial-gradient(circle at 35% 35%, #c9ffb8, var(--vert)); box-shadow: 0 0 8px var(--vert); }
   .voyant.off { background: radial-gradient(circle at 35% 35%, #ffb3a6, var(--rouge)); box-shadow: 0 0 6px var(--rouge); }
-  .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: .95rem; }
-  .compteur { text-align: center; }
-  .chrono { font-size: 3.4rem; font-variant-numeric: tabular-nums; letter-spacing: .06em; color: var(--laiton-clair);
-            text-shadow: 0 0 12px rgba(231, 201, 119, .35); font-family: "Courier New", monospace; font-weight: bold; }
+
+  /* onglets */
+  nav.onglets { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 8px 0; background: var(--fond);
+                border-bottom: 1px solid var(--laiton-fonce); margin-bottom: 14px; overflow-x: auto; }
+  nav.onglets button { background: transparent; color: var(--gris); box-shadow: none; border-color: transparent; white-space: nowrap; }
+  nav.onglets button.actif { color: #20180a; background: linear-gradient(180deg, var(--laiton-clair), var(--laiton)); border-color: var(--laiton-fonce); }
+  nav.onglets .espace { flex: 1; }
+  .vue { display: none; } .vue.active { display: block; }
+
+  /* bandeau de la partie */
+  .bandeau { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .chrono { font-size: 2.8rem; font-family: "Courier New", monospace; font-weight: bold; letter-spacing: .05em; color: var(--laiton-clair);
+            text-shadow: 0 0 12px rgba(231, 201, 119, .35); font-variant-numeric: tabular-nums; }
   .barre { height: 10px; border-radius: 5px; background: #0d1511; border: 1px solid var(--laiton-fonce); overflow: hidden; }
   .barre > div { height: 100%; background: linear-gradient(90deg, var(--laiton-fonce), var(--laiton-clair)); width: 0%; transition: width .4s; }
-  .statut { display: inline-block; margin: 8px 0 4px; padding: 3px 12px; border-radius: 12px; border: 1px solid var(--laiton-fonce);
-            letter-spacing: .1em; font-size: .9rem; }
-  .statut.jeu { color: var(--laiton-clair); } .statut.boom { color: #fff; background: var(--rouge); }
-  .statut.gagne { color: #10200f; background: var(--vert); }
-  .erreurs { margin-top: 6px; }
-  .erreurs .lampe { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin: 0 4px;
-                    border: 2px solid var(--laiton-fonce); background: #2a1512; }
-  .erreurs .lampe.allumee { background: radial-gradient(circle at 35% 35%, #ffd0c4, var(--rouge)); box-shadow: 0 0 10px var(--rouge); }
-  .module { border-top: 1px solid rgba(231, 201, 119, .2); padding: 10px 0; }
+  .statut { display: inline-block; padding: 3px 12px; border-radius: 12px; border: 1px solid var(--laiton-fonce); letter-spacing: .1em; font-size: .9rem; }
+  .statut.jeu { color: var(--laiton-clair); } .statut.boom { color: #fff; background: var(--rouge); } .statut.gagne { color: #10200f; background: var(--vert); }
+  .lampe { display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin: 0 3px; border: 2px solid var(--laiton-fonce); background: #2a1512; vertical-align: middle; }
+  .lampe.allumee { background: radial-gradient(circle at 35% 35%, #ffd0c4, var(--rouge)); box-shadow: 0 0 10px var(--rouge); }
+  .pastilles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .pastille { font-size: .78rem; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--laiton-fonce); color: var(--gris); }
+  .pastille.ok { background: var(--vert); color: #10200f; border-color: var(--vert); }
+
+  /* les deux machines */
+  .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .machine h2 .eq { font-size: .78rem; padding: 2px 8px; border-radius: 10px; margin-left: 6px; letter-spacing: .05em; vertical-align: 2px; }
+  .eqA { background: var(--eqA); color: #241503; } .eqB { background: var(--eqB); color: #06212a; }
+  .instrus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .instru { background: rgba(0, 0, 0, .22); border: 1px solid rgba(231, 201, 119, .25); border-radius: 8px; padding: 8px; text-align: center; }
+  .instru .nomi { font-size: .75rem; letter-spacing: .1em; color: var(--gris); text-transform: uppercase; margin-bottom: 4px; }
+  .large { grid-column: 1 / -1; }
+  .lcd { display: inline-block; background: linear-gradient(180deg, #2f68c4, #1f4ea0); border: 3px solid #0c1a33; border-radius: 4px;
+         padding: 6px 8px; font-family: "Courier New", monospace; font-weight: bold; color: #e8f1ff; font-size: 1rem; line-height: 1.25;
+         text-shadow: 0 0 4px rgba(200, 225, 255, .7); white-space: pre; text-align: left; letter-spacing: .04em; max-width: 100%; overflow: hidden; }
+  .matrice { display: inline-grid; grid-template-columns: repeat(8, 1fr); gap: 3px; background: #0d0f0c; padding: 6px; border-radius: 4px; width: 112px; }
+  .matrice i { aspect-ratio: 1; background: #2b1714; border-radius: 50%; }
+  .matrice i.on { background: #ff5a3c; box-shadow: 0 0 5px #ff5a3c; }
+  .lampes4 { display: flex; justify-content: center; gap: 10px; margin-top: 4px; }
+  .lampes4 span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--laiton-fonce); opacity: .25; transition: opacity .08s; }
+  .lampes4 span.on { opacity: 1; box-shadow: 0 0 12px currentColor; }
+  .oled { background: #000; border: 3px solid #222; border-radius: 4px; font-family: "Courier New", monospace; font-size: .86rem;
+          text-align: left; padding: 0; overflow: hidden; min-height: 168px; }
+  .oled .haut { background: #000; color: #ffd23d; padding: 3px 6px; border-bottom: 1px solid #ffd23d; display: flex; justify-content: space-between; }
+  .oled .bas { color: #7cc8ff; padding: 6px; }
+  .oled .gros { font-size: 1.5rem; font-weight: bold; text-align: center; letter-spacing: .3em; margin: 6px 0; }
+  .oled table { border-collapse: collapse; } .oled td { padding: 1px 6px 1px 0; }
+  .oled .surligne { background: #7cc8ff; color: #000; }
+  .oled .zone { position: relative; height: 14px; border: 1px solid #7cc8ff; margin: 8px 2px 2px; }
+  .oled .zone b { position: absolute; top: 2px; bottom: 2px; background: #7cc8ff; }
+  .oled .zone i { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #fff; }
+  .fiches { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 6px; }
+  .fiches button { padding: 3px 7px; font-size: .78rem; box-shadow: none; }
+  .fiches button.discret { border-color: rgba(231, 201, 119, .3); }
+
+  /* symboles */
+  .symbole { display: inline-grid; grid-template-columns: repeat(8, 7px); gap: 1px; vertical-align: middle; margin-right: 8px; background: #0d0f0c; padding: 3px; border-radius: 3px; }
+  .symbole i { width: 7px; height: 7px; background: #2b1714; border-radius: 1px; }
+  .symbole i.on { background: #ff6a4d; }
+  .oled .symbole i { background: #000; } .oled .symbole i.on { background: #7cc8ff; }
+
+  /* modules et dialogues */
+  .module { border-top: 1px solid rgba(231, 201, 119, .2); padding: 12px 0; }
   .module:first-of-type { border-top: 0; padding-top: 0; }
-  .module .tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .module .nom { font-weight: bold; letter-spacing: .08em; }
+  .tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .nom { font-weight: bold; letter-spacing: .08em; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .voit { font-size: .9rem; padding: 6px 8px; border-radius: 6px; background: rgba(0, 0, 0, .18); }
+  .voit b.qui { display: block; font-size: .75rem; letter-spacing: .1em; margin-bottom: 2px; }
+  .bulle { position: relative; max-width: 88%; margin: 6px 0; padding: 7px 11px; border-radius: 12px; font-size: .95rem; }
+  .bulle.A { background: rgba(224, 160, 80, .17); border: 1px solid var(--eqA); margin-right: auto; border-top-left-radius: 2px; }
+  .bulle.B { background: rgba(99, 180, 201, .15); border: 1px solid var(--eqB); margin-left: auto; border-top-right-radius: 2px; }
+  .bulle .qui { font-size: .72rem; font-weight: bold; letter-spacing: .1em; display: block; }
+  .bulle.A .qui { color: var(--eqA); } .bulle.B .qui { color: var(--eqB); }
+  .geste { font-style: italic; color: var(--gris); font-size: .88rem; margin: 4px 0; }
+  .piege { font-size: .86rem; color: #ffcfc4; margin-top: 6px; }
+  .valeur { color: var(--laiton-clair); font-weight: bold; }
+  .cache .valeur, .cache .solution { filter: blur(6px); user-select: none; }
+  .solution { margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: rgba(0, 0, 0, .25); border-left: 3px solid var(--laiton); font-size: .95rem; }
+  .puce { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: .85rem; font-weight: bold; color: #111; margin: 1px 2px; }
+  .ROUGE { background: var(--rouge); color: #fff; } .BLEU { background: var(--bleu); color: #fff; } .VERT { background: var(--vert); } .JAUNE { background: var(--jaune); }
+  .levier { display: inline-block; width: 24px; text-align: center; font-weight: bold; border-radius: 4px; border: 1px solid var(--laiton-fonce); margin-right: 3px; }
+  .levier.H { background: var(--laiton); color: #20180a; }
   .badge { font-size: .8rem; padding: 2px 9px; border-radius: 10px; border: 1px solid var(--laiton-fonce); color: var(--gris); white-space: nowrap; }
   .badge.ok { color: #10200f; background: var(--vert); border-color: var(--vert); }
-  .direct { color: var(--gris); font-size: .9rem; margin-top: 4px; }
-  .solution { margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: rgba(0, 0, 0, .25);
-              border-left: 3px solid var(--laiton); font-size: .95rem; }
-  .cache .solution { filter: blur(7px); user-select: none; }
-  .puce { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: .85rem; font-weight: bold; color: #111; margin: 1px 2px; }
-  .ROUGE { background: var(--rouge); color: #fff; } .BLEU { background: var(--bleu); color: #fff; }
-  .VERT { background: var(--vert); } .JAUNE { background: var(--jaune); }
-  .levier { display: inline-block; width: 26px; text-align: center; font-weight: bold; padding: 2px 0; border-radius: 4px;
-            border: 1px solid var(--laiton-fonce); margin-right: 3px; }
-  .levier.H { background: var(--laiton); color: #20180a; }
-  .symbole { display: inline-grid; grid-template-columns: repeat(8, 7px); gap: 1px; vertical-align: middle; margin-right: 8px;
-             background: #0d0f0c; padding: 3px; border-radius: 3px; }
-  .symbole i { width: 7px; height: 7px; background: #2b1714; border-radius: 1px; }
-  .symbole i.on { background: #ff6a4d; box-shadow: 0 0 3px #ff6a4d; }
-  .manche.faite { opacity: .45; text-decoration: line-through; }
-  .manche.courante { color: var(--laiton-clair); font-weight: bold; }
-  .aide { font-size: .88rem; color: var(--gris); }
-  .alerte { color: #ffcfc4; background: rgba(200, 65, 47, .2); border: 1px solid var(--rouge); border-radius: 8px; padding: 10px; }
-  footer { text-align: center; color: var(--gris); font-size: .8rem; margin: 18px 0 8px; }
-  @media (max-width: 430px) { .chrono { font-size: 2.7rem; } .machines { grid-template-columns: 1fr; } }
+  .badge.actif { color: #20180a; background: var(--laiton-clair); }
+  table.resume { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  table.resume th, table.resume td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(231, 201, 119, .2); vertical-align: top; }
+  table.resume th { color: var(--laiton-clair); font-weight: normal; letter-spacing: .06em; }
+  .journal { max-height: 220px; overflow-y: auto; font-size: .9rem; }
+  .journal div { padding: 3px 0; border-bottom: 1px dashed rgba(231, 201, 119, .15); }
+  .journal .t { font-family: "Courier New", monospace; color: var(--laiton-clair); margin-right: 8px; }
+  ul.regles { margin: 0; padding-left: 20px; } ul.regles li { margin: 4px 0; }
+  footer { text-align: center; color: var(--gris); font-size: .8rem; margin: 14px 0 6px; }
+  @media (max-width: 820px) { .machines, .deux { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { nav.onglets { flex-wrap: wrap; } nav.onglets .espace { display: none; }
+    .chrono { font-size: 2.2rem; } .bandeau { grid-template-columns: 1fr; text-align: center; } .instrus { grid-template-columns: 1fr; } .bulle { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -98,161 +142,528 @@
   </header>
 
   <section class="plaque">
-    <h2>Liaison</h2>
     <div class="ligne">
       <button id="btnConnecter">Se connecter en Bluetooth</button>
       <button id="btnDemo" class="discret">Démo sans machine</button>
-      <span id="infoCo" class="etat-co">Pas connecté.</span>
+      <span id="infoCo" class="aide">Pas connecté.</span>
+    </div>
+    <div class="ligne" style="margin-top:8px; gap:18px">
+      <span><span id="vA" class="voyant"></span>Machine A · le Noyau</span>
+      <span><span id="vB" class="voyant"></span>Machine B · le Terminal</span>
+      <span id="infoGraine" class="aide"></span>
     </div>
     <div id="navigateur" class="alerte" hidden>
-      Ce navigateur ne sait pas se connecter en Bluetooth.<br>
-      Android : <b>Chrome</b>. PC : <b>Chrome</b> ou <b>Edge</b>. iPhone : appli gratuite <b>Bluefy</b>.<br>
-      Le mode démo marche partout.
+      Ce navigateur ne sait pas se connecter en Bluetooth. Android : <b>Chrome</b>. PC : <b>Chrome</b> ou <b>Edge</b>.
+      iPhone : appli gratuite <b>Bluefy</b>. Le mode démo marche partout.
     </div>
+    <div id="incoherence" class="alerte" hidden></div>
+  </section>
+
+  <nav class="onglets">
+    <button data-vue="direct" class="actif">En direct</button>
+    <button data-vue="dialogues">Qui dit quoi</button>
+    <button data-vue="regles">Règles</button>
+    <span class="espace"></span>
+    <button id="btnSolutions" class="discret">Montrer les solutions</button>
+  </nav>
+
+  <!-- ===================================================== EN DIRECT -->
+  <div class="vue active" id="vue-direct">
+    <section class="plaque bandeau">
+      <div>
+        <div id="statut" class="statut">EN ATTENTE</div>
+        <div id="erreurs" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="barre"><div id="barre"></div></div>
+        <div id="phrase" class="aide" style="margin-top:6px">Sur la machine A, touche # pour lancer une partie.</div>
+        <div class="pastilles" id="pastilles"></div>
+      </div>
+      <div id="chrono" class="chrono">--:--</div>
+    </section>
+
     <div class="machines">
-      <div><span id="vA" class="voyant"></span>Machine A (le Noyau)</div>
-      <div><span id="vB" class="voyant"></span>Machine B (le Terminal)</div>
+      <section class="plaque machine">
+        <h2>Machine A <span class="eq eqA">équipe A</span></h2>
+        <div class="aide" style="margin-bottom:8px">Ce que voit l'équipe A en ce moment.</div>
+        <div class="instrus">
+          <div class="instru large"><div class="nomi">Écran LCD</div><div id="lcd" class="lcd"></div></div>
+          <div class="instru"><div class="nomi">Matrice 8×8</div><div id="matrice" class="matrice"></div></div>
+          <div class="instru"><div class="nomi">Manomètre</div><svg id="mano" viewBox="0 0 120 80" width="150"></svg></div>
+          <div class="instru large"><div class="nomi">Voyants des 4 boutons</div><div id="lampes" class="lampes4"></div></div>
+        </div>
+      </section>
+
+      <section class="plaque machine">
+        <h2>Machine B <span class="eq eqB">équipe B</span></h2>
+        <div class="aide" style="margin-bottom:8px">L'écran de B : choisis la fiche comme avec le slider.</div>
+        <div id="oled" class="oled"></div>
+        <div id="fiches" class="fiches"></div>
+      </section>
     </div>
-    <div id="infoGraine" class="aide" style="margin-top:6px"></div>
-  </section>
 
-  <section class="plaque compteur">
-    <div id="statut" class="statut">EN ATTENTE</div>
-    <div id="chrono" class="chrono">--:--</div>
-    <div class="barre"><div id="barre"></div></div>
-    <div class="erreurs" id="erreurs"></div>
-    <div id="phrase" class="aide" style="margin-top:6px">Sur la machine A, touche # pour lancer une partie.</div>
-  </section>
+    <section class="plaque" id="modules">
+      <h2>Les 5 modules</h2>
+      <div id="listeModules"></div>
+    </section>
 
-  <section class="plaque" id="modules">
-    <div class="ligne" style="justify-content:space-between; margin-bottom:6px">
-      <h2 style="margin:0">Les 5 modules</h2>
-      <button id="btnSolutions" class="discret">Montrer les solutions</button>
-    </div>
-    <div id="listeModules"></div>
-  </section>
+    <section class="plaque">
+      <h2>Journal de la partie</h2>
+      <div id="journal" class="journal"><div class="aide">Rien pour l'instant.</div></div>
+    </section>
+  </div>
 
-  <footer>Les solutions sont recalculées par la machine à partir de la graine de la partie.</footer>
+  <!-- ===================================================== DIALOGUES -->
+  <div class="vue" id="vue-dialogues">
+    <section class="plaque">
+      <h2>Ce que chaque équipe doit transmettre</h2>
+      <table class="resume">
+        <tr><th>Module</th><th><span class="eq eqA" style="padding:1px 8px;border-radius:9px">A</span> dit à B</th><th><span class="eq eqB" style="padding:1px 8px;border-radius:9px">B</span> dit à A</th></tr>
+        <tr><td>Câblage</td><td>le symbole de la matrice</td><td>les 4 paires de prises à relier</td></tr>
+        <tr><td>Disjoncteurs</td><td>la tension du LCD</td><td>la position des 4 leviers (H/B)</td></tr>
+        <tr><td>Radio</td><td>ce que fait l'aiguille (monte, baisse, vibre)</td><td>le code à 4 chiffres</td></tr>
+        <tr><td>Badges</td><td>l'ordre des 3 couleurs qui clignotent</td><td>— (B pose les badges lui-même)</td></tr>
+        <tr><td>Synchro</td><td>— (A appuie au signal)</td><td>la couleur, puis « TOP ! »</td></tr>
+      </table>
+      <p class="aide" style="margin:8px 0 0">Les valeurs de la partie en cours sont floutées tant que « Montrer les solutions » n'est pas activé.</p>
+    </section>
+    <section class="plaque" id="dialogues"></section>
+  </div>
+
+  <!-- ===================================================== REGLES -->
+  <div class="vue" id="vue-regles">
+    <section class="plaque">
+      <h2>La partie</h2>
+      <ul class="regles">
+        <li><b>6 minutes</b> pour désamorcer les <b>5 modules</b>. Le chrono s'affiche sur les deux machines.</li>
+        <li><b>3 erreurs = BOOM.</b> Les erreurs des deux machines s'additionnent.</li>
+        <li>Avant de lancer : <b>tous les câbles débranchés</b> et <b>tous les disjoncteurs en BAS</b>, puis <b>#</b> sur la machine A.</li>
+        <li>Les deux équipes ne voient pas l'écran de l'autre : <b>elles doivent se parler</b>.</li>
+        <li>Pendant la partie, <b>chaque appui sur un bouton de couleur</b> de A compte comme une tentative SYNCHRO.</li>
+      </ul>
+    </section>
+    <section class="plaque">
+      <h2>Les deux machines</h2>
+      <div class="deux">
+        <div class="voit"><b class="qui" style="color:var(--eqA)">MACHINE A · LE NOYAU</b>
+          Voit : l'écran LCD (chrono, erreurs, tension, code tapé), la matrice 8×8, l'aiguille du manomètre, les voyants des 4 boutons.<br>
+          Agit : 8 prises jack + 4 cordons, 4 disjoncteurs, le clavier, les 4 boutons de couleur.</div>
+        <div class="voit"><b class="qui" style="color:var(--eqB)">MACHINE B · LE TERMINAL</b>
+          Voit : l'écran OLED. Le <b>slider</b> fait défiler 12 fiches.<br>
+          Agit : les 2 boutons de radio (potars), les 3 lecteurs RFID I, II, III et les 4 badges de couleur.</div>
+      </div>
+      <table class="resume">
+        <tr><th>Fiche de B</th><th>Contenu</th></tr>
+        <tr><td>1</td><td>SYNCHRO : la couleur à faire appuyer + le curseur et sa zone</td></tr>
+        <tr><td>2</td><td>RADIO : brouillage, puis le code quand le signal est verrouillé</td></tr>
+        <tr><td>3</td><td>BADGES : quel rang de couleur va sur quel lecteur</td></tr>
+        <tr><td>4</td><td>DISJONCTEURS : le tableau tension → position des leviers</td></tr>
+        <tr><td>5 à 12</td><td>CÂBLAGE : un symbole par fiche, avec ses 4 paires de prises</td></tr>
+      </table>
+    </section>
+    <section class="plaque">
+      <h2>Les erreurs</h2>
+      <ul class="regles">
+        <li><b>Câblage</b> : un mauvais câble branché plus de 0,7 s.</li>
+        <li><b>Disjoncteurs</b> : un levier basculé dans la mauvaise position.</li>
+        <li><b>Radio</b> : un mauvais code validé avec #.</li>
+        <li><b>Badges</b> : un mauvais badge posé plus d'1 s.</li>
+        <li><b>Synchro</b> : mauvaise couleur, ou appui en dehors de la zone.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>La page recalcule les énigmes à partir de la graine de la partie, exactement comme les deux machines.</footer>
 </main>
 
 <script>
 "use strict";
+// =====================================================================
+//  Regles du jeu : copie fidele de regles.h (meme hasard, memes enigmes)
+// =====================================================================
+const DUREE_PARTIE_S = 360, MAX_ERREURS = 3, SYNCHRO_MANCHES = 3;
+const SYNCHRO_PERIODE = [7000, 6000, 5000], SYNCHRO_LARGEUR = [12, 10, 8];   // reglages de Machine_B_ESP32.ino
+const COULEURS = ["ROUGE", "BLEU", "VERT", "JAUNE"];
+const SYMBOLES = [
+  [0x0C, 0x18, 0x30, 0x7E, 0x0C, 0x18, 0x30, 0x60], [0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18, 0x00],
+  [0x7E, 0xFF, 0x99, 0x99, 0xE7, 0x7E, 0x5A, 0x3C], [0xFF, 0x7E, 0x3C, 0x18, 0x18, 0x24, 0x42, 0xFF],
+  [0x38, 0x44, 0x44, 0x38, 0x10, 0x18, 0x10, 0x1C], [0x18, 0x18, 0xFF, 0x7E, 0x3C, 0x7E, 0x66, 0xC3],
+  [0x18, 0x3C, 0x7E, 0xFF, 0x42, 0x5A, 0x5A, 0x7E], [0x00, 0x1C, 0xBE, 0xFD, 0xFF, 0xBE, 0x1C, 0x00],
+];
+const NOM_SYMBOLE = ["eclair", "coeur", "crane", "sablier", "cle", "etoile", "maison", "poisson"];
+const JOLI_SYMBOLE = ["éclair", "cœur", "crâne", "sablier", "clé", "étoile", "maison", "poisson"];
+
+function Hasard(graine) {
+  let s = (graine >>> 0) || 0xA5A5A5A5;
+  const suivant = () => { s = (s ^ (s << 13)) >>> 0; s = (s ^ (s >>> 17)) >>> 0; s = (s ^ (s << 5)) >>> 0; return s; };
+  for (let i = 0; i < 8; i++) suivant();
+  return { sous: (n) => suivant() % n };
+}
+function melanger(h, t) {
+  for (let i = t.length - 1; i > 0; i--) { const j = h.sous(i + 1); const x = t[i]; t[i] = t[j]; t[j] = x; }
+}
+function genererPartie(graine) {
+  const h = Hasard(graine), p = {};
+  p.symbole = h.sous(8);
+  p.paire = [];
+  for (let s = 0; s < 8; s++) {
+    const o = [0, 1, 2, 3, 4, 5, 6, 7];
+    melanger(h, o);
+    const pr = new Array(8);
+    for (let k = 0; k < 4; k++) { pr[o[2 * k]] = o[2 * k + 1]; pr[o[2 * k + 1]] = o[2 * k]; }
+    p.paire.push(pr);
+  }
+  p.motifDisj = [];
+  while (p.motifDisj.length < 4) { const m = 1 + h.sous(14); if (!p.motifDisj.includes(m)) p.motifDisj.push(m); }
+  p.ligneDisj = h.sous(4);
+  p.tension = 100 + p.ligneDisj * 50 + h.sous(50);
+  p.cible1 = 15 + h.sous(71);
+  p.cible2 = 15 + h.sous(71);
+  p.code = [h.sous(10), h.sous(10), h.sous(10), h.sous(10)];
+  const c = [0, 1, 2, 3];
+  melanger(h, c);
+  p.seqBadge = c.slice(0, 3);
+  do { p.ordreLecteur = [0, 1, 2]; melanger(h, p.ordreLecteur); } while (p.ordreLecteur[0] === 0 && p.ordreLecteur[1] === 1);
+  p.synchroCouleur = []; p.synchroZone = [];
+  for (let k = 0; k < SYNCHRO_MANCHES; k++) {
+    let coul;
+    do { coul = h.sous(4); } while (k > 0 && coul === p.synchroCouleur[k - 1]);
+    p.synchroCouleur.push(coul);
+    p.synchroZone.push(15 + h.sous(71));
+  }
+  // formes pratiques pour l'affichage
+  p.paires = (s) => { const out = []; for (let a = 0; a < 8; a++) { const b = p.paire[s][a]; if (a < b) out.push([a + 1, b + 1]); } return out; };
+  p.disj = (k) => [0, 1, 2, 3].map((i) => ((p.motifDisj[k] >> i) & 1 ? "H" : "B")).join("");
+  p.codeTxt = p.code.join("");
+  p.lecteur = (r) => COULEURS[p.seqBadge[p.ordreLecteur[r]]];
+  return p;
+}
+if (typeof module !== "undefined") module.exports = { genererPartie };   // pour les tests hors navigateur
+</script>
+
+<script>
+"use strict";
+if (typeof document !== "undefined") {
 // Identifiants Bluetooth : les memes que dans Pont_Radio_ESP32.ino
 const SERVICE = "b1a0e5e0-7a1e-4d3c-9b1e-42494e4f4d45";
 const C_ETAT = "b1a0e5e1-7a1e-4d3c-9b1e-42494e4f4d45";
 const C_PARTIE = "b1a0e5e2-7a1e-4d3c-9b1e-42494e4f4d45";
-
-// Les 8 symboles de la matrice (copie de regles.h)
-const SYMBOLES = {
-  eclair: [0x0C, 0x18, 0x30, 0x7E, 0x0C, 0x18, 0x30, 0x60], coeur: [0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18, 0x00],
-  crane: [0x7E, 0xFF, 0x99, 0x99, 0xE7, 0x7E, 0x5A, 0x3C], sablier: [0xFF, 0x7E, 0x3C, 0x18, 0x18, 0x24, 0x42, 0xFF],
-  cle: [0x38, 0x44, 0x44, 0x38, 0x10, 0x18, 0x10, 0x1C], etoile: [0x18, 0x18, 0xFF, 0x7E, 0x3C, 0x7E, 0x66, 0xC3],
-  maison: [0x18, 0x3C, 0x7E, 0xFF, 0x42, 0x5A, 0x5A, 0x7E], poisson: [0x00, 0x1C, 0xBE, 0xFD, 0xFF, 0xBE, 0x1C, 0x00],
-};
-const NOMS_SYMBOLES = { eclair: "éclair", coeur: "cœur", crane: "crâne", sablier: "sablier", cle: "clé",
-                        etoile: "étoile", maison: "maison", poisson: "poisson" };
 const MODULES = ["CÂBLAGE", "DISJONCTEURS", "RADIO", "BADGES", "SYNCHRO"];
 const ETATS = [["EN ATTENTE", ""], ["EN JEU", "jeu"], ["BOOM !", "boom"], ["DÉSAMORCÉE !", "gagne"]];
-const LECTEURS = ["I", "II", "III"];
+const ROMAIN = ["I", "II", "III", "IV"];
+const RANG = ["1re", "2e", "3e"];
+const HEX = { ROUGE: "#e0503c", BLEU: "#4f86c6", VERT: "#5fae63", JAUNE: "#e2bf3d" };
 
-let etat = null, partie = null, solutionsVisibles = false;
-let appareil = null, cEtat = null, cPartie = null, demo = null;
-let file = Promise.resolve();
+let etat = null, partieMachine = null, jeu = null, graineJeu = 0, solutionsVisibles = false, ficheB = -1;
+let appareil = null, cEtat = null, cPartie = null, demo = null, file = Promise.resolve();
+let precedent = null, journal = [], recuA = 0;
 const $ = (id) => document.getElementById(id);
 const deux = (n) => String(n).padStart(2, "0");
+const mmss = (s) => `${deux(Math.floor(s / 60))}:${deux(s % 60)}`;
 const puce = (c) => `<span class="puce ${c}">${c}</span>`;
+const val = (t) => `<span class="valeur">${t}</span>`;
+const resolu = (i) => !!(etat && (etat.m & (1 << i)));
+const enJeu = () => etat && etat.e === 1;
 
-// ------------------------------------------------------------ affichage
-function dessinerSymbole(nom) {
-  const lignes = SYMBOLES[nom] || [];
+function dessinSymbole(s) {
   let h = '<span class="symbole">';
-  for (const l of lignes) for (let c = 0; c < 8; c++) h += `<i class="${(l & (0x80 >> c)) ? "on" : ""}"></i>`;
+  for (const l of SYMBOLES[s]) for (let c = 0; c < 8; c++) h += `<i class="${(l & (0x80 >> c)) ? "on" : ""}"></i>`;
   return h + "</span>";
 }
 
-function afficher() {
-  const duree = partie && partie.duree ? partie.duree : 360;
-  const maxErr = partie && partie.maxErr ? partie.maxErr : 3;
-  $("vA").className = "voyant " + (etat ? (etat.a ? "on" : "off") : "");
-  $("vB").className = "voyant " + (etat ? (etat.b ? "on" : "off") : "");
-  if (etat) {
-    const [txt, cls] = ETATS[etat.e] || ETATS[0];
-    $("statut").textContent = txt;
-    $("statut").className = "statut " + cls;
-    $("chrono").textContent = etat.e === 0 ? "--:--" : `${deux(Math.floor(etat.s / 60))}:${deux(etat.s % 60)}`;
-    $("barre").style.width = (etat.e === 0 ? 0 : 100 * etat.s / duree) + "%";
-    let e = "";
-    for (let i = 0; i < maxErr; i++) e += `<span class="lampe ${i < etat.err ? "allumee" : ""}" title="erreur ${i + 1}"></span>`;
-    $("erreurs").innerHTML = e;
-    let phrase = "Sur la machine A, touche # pour lancer une partie.";
-    if (etat.e === 1) phrase = `${etat.err} erreur${etat.err > 1 ? "s" : ""} sur ${maxErr} · ${compter(etat.m)} module(s) sur 5 désamorcés`;
-    if (etat.e === 2) phrase = "La bombe a explosé. Touche # sur A pour rejouer.";
-    if (etat.e === 3) phrase = "Bravo ! Les 5 modules sont désamorcés.";
-    if (etat.e === 1 && etat.b && etat.gb !== etat.g) phrase += " · ⚠ la machine B n'est pas encore sur cette partie";
-    $("phrase").textContent = phrase;
-    $("infoGraine").textContent = etat.g ? `Partie n° ${etat.g}` : "";
+// ------------------------------------------------------------ la partie a afficher
+function majJeu() {
+  const g = etat && etat.g ? etat.g : 0;
+  if (g !== graineJeu) {
+    graineJeu = g;
+    jeu = g ? genererPartie(g) : null;
+    if (g) ficheB = -1;
   }
-  afficherModules();
+  // controle : la machine a-t-elle trouve la meme chose que la page ?
+  const pm = partieMachine;
+  const ko = jeu && pm && pm.g === graineJeu && pm.code &&
+             (pm.code !== jeu.codeTxt || pm.disj !== jeu.disj(jeu.ligneDisj) || pm.v !== jeu.tension);
+  $("incoherence").hidden = !ko;
+  if (ko) $("incoherence").innerHTML = "Les solutions calculées par la machine et par cette page ne sont pas les mêmes : " +
+    "le fichier <b>regles.h</b> a été modifié. Les solutions affichées viennent de la machine ; mets la page à jour.";
 }
 
-function compter(m) { let n = 0; for (let i = 0; i < 5; i++) if (m & (1 << i)) n++; return n; }
+// ------------------------------------------------------------ affichage general
+function afficher() {
+  majJeu();
+  const maxErr = (partieMachine && partieMachine.maxErr) || MAX_ERREURS;
+  const duree = (partieMachine && partieMachine.duree) || DUREE_PARTIE_S;
+  $("vA").className = "voyant " + (etat ? (etat.a ? "on" : "off") : "");
+  $("vB").className = "voyant " + (etat ? (etat.b ? "on" : "off") : "");
+  $("infoGraine").textContent = etat && etat.g ? `partie n° ${etat.g}` : "";
+  const e = etat ? etat.e : 0;
+  const [txt, cls] = ETATS[e] || ETATS[0];
+  $("statut").textContent = txt;
+  $("statut").className = "statut " + cls;
+  $("chrono").textContent = etat && e !== 0 ? mmss(etat.s) : "--:--";
+  $("barre").style.width = (etat && e !== 0 ? 100 * etat.s / duree : 0) + "%";
+  let l = "";
+  for (let i = 0; i < maxErr; i++) l += `<span class="lampe ${etat && i < etat.err ? "allumee" : ""}"></span>`;
+  $("erreurs").innerHTML = l;
+  let n = 0;
+  for (let i = 0; i < 5; i++) if (resolu(i)) n++;
+  let phrase = "Sur la machine A, touche # pour lancer une partie.";
+  if (e === 1) phrase = `${etat.err} erreur${etat.err > 1 ? "s" : ""} sur ${maxErr} · ${n} module${n > 1 ? "s" : ""} sur 5 désamorcé${n > 1 ? "s" : ""}`;
+  if (e === 2) phrase = "La bombe a explosé. # sur A pour rejouer.";
+  if (e === 3) phrase = "Bravo ! Les 5 modules sont désamorcés.";
+  if (e === 1 && etat.b && etat.gb !== etat.g) phrase += " · ⚠ B n'a pas encore reçu cette partie";
+  if (e === 1 && !etat.b) phrase += " · ⚠ machine B absente";
+  $("phrase").textContent = phrase;
+  $("pastilles").innerHTML = MODULES.map((m, i) => `<span class="pastille ${resolu(i) ? "ok" : ""}">${resolu(i) ? "✓ " : ""}${m}</span>`).join("");
+  afficherA();
+  afficherB();
+  afficherModules();
+  afficherDialogues();
+  document.body.classList.toggle("cache", !solutionsVisibles);
+}
+
+// ------------------------------------------------------------ machine A
+function afficherA() {
+  const e = etat ? etat.e : 0;
+  let l1 = "BINOME     B:" + (etat && etat.b ? "OK" : "--"), l2 = "  # = JOUER";
+  if (e === 1 && jeu) {
+    let n = 0;
+    for (let i = 0; i < 5; i++) if (resolu(i)) n++;
+    l1 = `${mmss(etat.s)} E:${etat.err}/${MAX_ERREURS}  ${n}/5`;
+    l2 = `${jeu.tension}V  CODE:${resolu(2) ? "OK  " : "____"}`;
+  } else if (e === 2) { l1 = " *** BOOM ! ***"; l2 = "  # = rejouer"; }
+  else if (e === 3) { l1 = "  DESAMORCEE !"; l2 = "        #=rej"; }
+  $("lcd").textContent = l1.padEnd(16).slice(0, 16) + "\n" + l2.padEnd(16).slice(0, 16);
+  // matrice : le symbole du module CABLAGE
+  let m = "";
+  const sym = jeu && e === 1 && !resolu(0) ? SYMBOLES[jeu.symbole] : null;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) m += `<i class="${sym && (sym[r] & (0x80 >> c)) ? "on" : ""}"></i>`;
+  $("matrice").innerHTML = m;
+}
+
+function dessinerManometre(t) {
+  let sig = 0, vib = 0;
+  if (etat && etat.e === 1 && !resolu(2) && etat.b) {
+    sig = etat.sig || 0;
+    if (etat.ver) { sig = 100; vib = Math.floor(t / 150) % 2 ? -5 : 0; }
+  }
+  const a = (190 - 200 * sig / 100 + vib) * Math.PI / 180;
+  const cx = 60, cy = 66, r = 46;
+  let traits = "";
+  for (let k = 0; k <= 20; k++) {
+    const b = (190 - k * 10) * Math.PI / 180, l = k % 5 === 0 ? 8 : 4;
+    traits += `<line x1="${cx + r * Math.cos(b)}" y1="${cy - r * Math.sin(b)}" x2="${cx + (r - l) * Math.cos(b)}" y2="${cy - (r - l) * Math.sin(b)}" stroke="#3b2f1a" stroke-width="1.2"/>`;
+  }
+  $("mano").innerHTML =
+    `<path d="M ${cx - 54} ${cy + 6} A 54 54 0 0 1 ${cx + 54} ${cy + 6} Z" fill="#efe4c8" stroke="#c9a24a" stroke-width="4"/>` + traits +
+    `<text x="${cx - 34}" y="${cy - 2}" font-size="7" fill="#3b2f1a" font-style="italic">faible</text>` +
+    `<text x="${cx + 18}" y="${cy - 2}" font-size="7" fill="#3b2f1a" font-style="italic">fort</text>` +
+    `<line x1="${cx}" y1="${cy}" x2="${cx + 40 * Math.cos(a)}" y2="${cy - 40 * Math.sin(a)}" stroke="#8a1a12" stroke-width="2.4" stroke-linecap="round"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="4" fill="#c9a24a"/>`;
+}
+
+function dessinerLampes(t) {
+  let allume = -1;
+  if (jeu && etat && etat.e === 1 && !resolu(3)) {
+    const ph = t % 3750;
+    if (ph < 2250 && (ph % 750) < 500) allume = jeu.seqBadge[Math.floor(ph / 750)];
+  }
+  $("lampes").innerHTML = COULEURS.map((c, i) =>
+    `<span class="${i === allume ? "on" : ""}" style="background:${HEX[c]};color:${HEX[c]}" title="${c}"></span>`).join("");
+}
+
+// ------------------------------------------------------------ machine B (ecran OLED + fiches)
+function ficheConseillee() {
+  if (!jeu) return 0;
+  for (const [mod, fiche] of [[0, 4 + jeu.symbole], [1, 3], [2, 1], [3, 2], [4, 0]]) if (!resolu(mod)) return fiche;
+  return 0;
+}
+
+function afficherB() {
+  const noms = ["1 SYNCHRO", "2 RADIO", "3 BADGES", "4 DISJ."].concat(NOM_SYMBOLE.map((s, k) => `${k + 5}`));
+  const f = ficheB >= 0 ? ficheB : ficheConseillee();
+  $("fiches").innerHTML = noms.map((n, k) =>
+    `<button class="${k === f ? "" : "discret"}" data-fiche="${k}" title="fiche ${k + 1}">${n}</button>`).join("");
+  $("fiches").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { ficheB = +b.dataset.fiche; afficherB(); }));
+  const o = $("oled");
+  if (!etat || etat.e !== 1 || !jeu) {
+    const e = etat ? etat.e : 0;
+    const corps = e === 2 ? '<div class="gros">BOOM !</div><div style="text-align:center"># sur A = rejouer</div>'
+               : e === 3 ? '<div class="gros">BRAVO !</div><div style="text-align:center">Bombe désamorcée</div>'
+               : `Liaison A : ${etat && etat.a ? "OK" : "--"}<br>Lancement : # sur A`;
+    o.innerHTML = `<div class="haut"><span>BINOME - TERMINAL B</span><span></span></div><div class="bas">${corps}</div>`;
+    return;
+  }
+  let n = 0;
+  for (let i = 0; i < 5; i++) if (resolu(i)) n++;
+  const haut = `<div class="haut"><span>${mmss(etat.s)} E${etat.err}/${MAX_ERREURS} M${n}/5</span><span>${f + 1}</span></div>`;
+  let c = "";
+  const ok = '<div class="gros" style="font-size:1.2rem">MODULE OK</div>';
+  if (f === 0) {
+    const k = Math.min(etat.syn || 0, 2);
+    c = "SYNCHRO <span style='float:right'>tour " + (k + 1) + "/3</span>";
+    c += resolu(4) ? ok : `<br>A doit appuyer sur :<div class="gros valeur">${COULEURS[jeu.synchroCouleur[k]]}</div>` +
+         `<div class="zone" id="zoneSynchro"><b style="left:${jeu.synchroZone[k] - SYNCHRO_LARGEUR[k]}%;width:${2 * SYNCHRO_LARGEUR[k]}%"></b><i></i></div>`;
+  } else if (f === 1) {
+    c = "RADIO";
+    c += resolu(2) ? ok : etat.ver ? `<br>SIGNAL VERROUILLE !<div class="gros valeur">${jeu.code.join(" ")}</div>`
+                                     : `<br><span class="aide">▒▒░▒▓░▒░▒▓▒░▒▒▓░▒░▒▒</span><br>Tourne les 2 boutons<br>A lit son aiguille`;
+  } else if (f === 2) {
+    c = "BADGES";
+    c += resolu(3) ? ok : "<br>" + [0, 1, 2].map((r) => `Lect.${r + 1} = <span class="valeur">${RANG[jeu.ordreLecteur[r]]}</span> couleur`).join("<br>") +
+         "<br><span class='aide'>(ordre des flashs A)</span>";
+  } else if (f === 3) {
+    c = "DISJONCTEURS";
+    c += resolu(1) ? ok : "<br>Selon la tension de A<table>" + [0, 1, 2, 3].map((k) =>
+         `<tr><td>${100 + k * 50}-${149 + k * 50}V :</td><td>${jeu.disj(k).split("").join(" ")}</td></tr>`).join("") + "</table>";
+  } else {
+    const s = f - 4;
+    c = `<div style="display:flex;gap:10px;align-items:center">${dessinSymbole(s)}<div>CABLAGE<br>fiche ${s + 1}/8<br>` +
+        (resolu(0) ? "MODULE OK" : jeu.paires(s).map(([a, b]) => `${a} &lt;-&gt; ${b}`).join("<br>")) + "</div></div>";
+    if (s === jeu.symbole && !resolu(0)) c += `<div class="aide" style="margin-top:4px">← c'est le symbole de la matrice de A</div>`;
+  }
+  o.innerHTML = haut + `<div class="bas">${c}</div>`;
+}
+
+function animerCurseur(t) {
+  const z = document.querySelector("#zoneSynchro i");
+  if (!z || !etat) return;
+  const k = Math.min(etat.syn || 0, 2), per = SYNCHRO_PERIODE[k], ph = t % per, demi = per / 2;
+  const pos = ph < demi ? ph * 100 / demi : (per - ph) * 100 / demi;
+  z.style.left = `calc(${pos}% - 1px)`;
+}
+
+// ------------------------------------------------------------ modules (en direct)
+function etiquette(i) {
+  if (resolu(i)) return '<span class="badge ok">✓ désamorcé</span>';
+  return `<span class="badge ${enJeu() ? "actif" : ""}">${enJeu() ? "en cours" : "—"}</span>`;
+}
 
 function afficherModules() {
-  const m = etat ? etat.m : 0;
-  const p = partie && partie.g ? partie : null;
-  const blocs = [];
+  const j = jeu;
+  const lignes = [];
   for (let i = 0; i < 5; i++) {
-    const fait = !!(m & (1 << i));
     let direct = "", sol = "";
     if (i === 0) {
-      direct = "A voit un symbole sur la matrice ; B trouve dans son catalogue les prises à relier.";
-      if (p) sol = `${dessinerSymbole(p.sym)}symbole <b>${NOMS_SYMBOLES[p.sym] || p.sym}</b> → relier ` +
-                   p.cab.map(([a, b]) => `<b>${a}–${b}</b>`).join(" · ");
+      direct = "A décrit le symbole de sa matrice ; B le cherche dans les fiches 5 à 12.";
+      if (j) sol = `${dessinSymbole(j.symbole)}${JOLI_SYMBOLE[j.symbole]} (fiche ${5 + j.symbole}) → relier ` + j.paires(j.symbole).map(([a, b]) => `<b>${a}–${b}</b>`).join(" · ");
     } else if (i === 1) {
-      direct = "A lit la tension sur l'écran ; B donne la ligne du tableau (H = levier en haut).";
-      if (p) sol = `tension <b>${p.v} V</b> → ` +
-                   [...p.disj].map((c, k) => `<span class="levier ${c}">${c}</span>`).join("") +
-                   ` <span class="aide">(disjoncteurs I à IV)</span>`;
+      direct = "A lit la tension ; B lit la bonne ligne de son tableau (fiche 4).";
+      if (j) sol = `${j.tension} V → ` + j.disj(j.ligneDisj).split("").map((c) => `<span class="levier ${c}">${c}</span>`).join("") + ' <span class="aide">(leviers I à IV)</span>';
     } else if (i === 2) {
-      direct = etat && etat.b ? `Signal radio en direct : <b>${etat.sig} %</b>` + (etat.ver ? " · <b>verrouillé</b>, le code s'affiche sur B" : "")
-                              : "B tourne les 2 boutons, A guide avec l'aiguille, puis tape le code.";
-      if (p) sol = `potar 1 → <b>${p.p1}</b> · potar 2 → <b>${p.p2}</b> · code à taper sur A : <b>${p.code}</b> puis #`;
+      direct = etat && etat.b && enJeu() ? `Signal en direct : <b>${etat.sig} %</b>${etat.ver ? " · verrouillé, le code s'affiche sur B" : ""}` : "B tourne les boutons, A guide avec l'aiguille, puis tape le code.";
+      if (j) sol = `boutons ≈ <b>${j.cible1}</b> et <b>${j.cible2}</b> · code <b>${j.codeTxt}</b> puis #`;
     } else if (i === 3) {
-      direct = "A annonce les 3 couleurs qui clignotent ; B pose les badges.";
-      if (p) sol = `flashs : ${p.flash.map(puce).join(" ")}<br>` +
-                   p.lect.map((c, k) => `lecteur ${LECTEURS[k]} → ${puce(c)}`).join(" · ");
+      direct = "A annonce l'ordre des 3 flashs ; B pose les badges sur I, II, III.";
+      if (j) sol = `flashs ${j.seqBadge.map((c) => puce(COULEURS[c])).join(" ")} → ` + [0, 1, 2].map((r) => `${ROMAIN[r]} ${puce(j.lecteur(r))}`).join(" ");
     } else {
-      const n = etat ? etat.syn : 0;
-      direct = `Manches réussies : <b>${n} / 3</b>. B crie « TOP » quand le curseur entre dans la zone.`;
-      if (p) sol = p.syn.map(([c, z], k) =>
-        `<span class="manche ${k < n ? "faite" : (k === n ? "courante" : "")}">manche ${k + 1} : ${puce(c)} vers ${z} %</span>`).join("<br>");
+      const n = etat ? etat.syn || 0 : 0;
+      direct = `Manches réussies : <b>${n} / 3</b>`;
+      if (j) sol = [0, 1, 2].map((k) => `${k + 1}. ${puce(COULEURS[j.synchroCouleur[k]])} vers ${j.synchroZone[k]} %`).join(" · ");
     }
-    blocs.push(`<div class="module">
-      <div class="tete"><span class="nom">${i + 1}. ${MODULES[i]}</span>
-        <span class="badge ${fait ? "ok" : ""}">${fait ? "✓ désamorcé" : "en cours"}</span></div>
-      <div class="direct">${direct}</div>
-      <div class="solution">${sol || "<span class='aide'>Solution : en attente d'une partie.</span>"}</div>
-    </div>`);
+    lignes.push(`<div class="module"><div class="tete"><span class="nom">${i + 1}. ${MODULES[i]}</span>${etiquette(i)}</div>
+      <div class="aide">${direct}</div><div class="solution">${sol || "<span class='aide'>En attente d'une partie.</span>"}</div></div>`);
   }
-  $("listeModules").innerHTML = blocs.join("");
-  $("modules").classList.toggle("cache", !solutionsVisibles);
+  $("listeModules").innerHTML = lignes.join("");
+}
+
+// ------------------------------------------------------------ dialogues (qui dit quoi)
+function bulle(qui, html) { return `<div class="bulle ${qui}"><span class="qui">ÉQUIPE ${qui}</span>${html}</div>`; }
+function geste(t) { return `<div class="geste">${t}</div>`; }
+
+function afficherDialogues() {
+  const j = jeu;
+  const v = (x) => (j ? val(x) : val("…"));
+  const blocs = [];
+  // CABLAGE
+  blocs.push({ i: 0, voitA: "un symbole sur la matrice 8×8", voitB: "8 fiches de symboles (5 à 12), avec 4 paires de prises chacune",
+    dialogue: bulle("A", `« Sur ma matrice, je vois ${v(j ? "un " + JOLI_SYMBOLE[j.symbole] : "…")}. »` + (j ? `<div style="margin-top:4px">${dessinSymbole(j.symbole)}</div>` : "")) +
+      geste("B fait défiler les fiches avec le slider et trouve le même dessin" + (j ? ` (fiche ${v(5 + j.symbole)})` : "") + ".") +
+      bulle("B", `« Relie ${j ? j.paires(j.symbole).map(([a, b]) => v(a + " et " + b)).join(", ") : v("…")}. »`) +
+      geste("A branche les 4 cordons entre les prises numérotées."),
+    piege: "Un mauvais câble branché plus de 0,7 s = erreur. Décrivez la forme si le nom ne suffit pas." });
+  // DISJONCTEURS
+  blocs.push({ i: 1, voitA: "la tension sur son LCD", voitB: "un tableau de 4 lignes : tension → position des leviers (fiche 4)",
+    dialogue: bulle("A", `« Mon écran affiche ${v(j ? j.tension + " V" : "…")}. »`) +
+      geste("B cherche la ligne qui contient cette tension" + (j ? ` (${v((100 + j.ligneDisj * 50) + "-" + (149 + j.ligneDisj * 50) + " V")})` : "") + ".") +
+      bulle("B", `« ${j ? j.disj(j.ligneDisj).split("").map((c, k) => v(`${ROMAIN[k]} en ${c === "H" ? "haut" : "bas"}`)).join(", ") : v("…")}. »`) +
+      geste("A bascule les leviers un par un."),
+    piege: "Un levier basculé dans la mauvaise position = erreur immédiate." });
+  // RADIO
+  blocs.push({ i: 2, voitA: "l'aiguille du manomètre (la force du signal)", voitB: "du brouillage, puis le code quand le signal est verrouillé (fiche 2)",
+    dialogue: geste("B tourne les 2 boutons de radio sans rien voir.") +
+      bulle("A", "« L'aiguille monte… encore… ça redescend… stop ! »" + (j ? ` <span class="aide">(cible : ${v(j.cible1)} et ${v(j.cible2)} sur 100)</span>` : "")) +
+      geste("Quand les 2 boutons sont bons 1,5 s, l'aiguille de A vibre et le code apparaît sur B.") +
+      bulle("B", `« Le code est ${v(j ? j.code.join(" - ") : "…")}. »`) +
+      geste(`A tape le code puis # (* pour effacer).`),
+    piege: "Un mauvais code validé = erreur." });
+  // BADGES
+  blocs.push({ i: 3, voitA: "3 couleurs qui clignotent sur les boutons, puis une pause", voitB: "quel rang de couleur va sur quel lecteur (fiche 3)",
+    dialogue: bulle("A", `« Mes boutons clignotent : ${j ? j.seqBadge.map((c) => v(COULEURS[c].toLowerCase())).join(", ") : v("…")}. »`) +
+      geste("B lit sa fiche : " + (j ? [0, 1, 2].map((r) => `Lect.${r + 1} = ${v(RANG[j.ordreLecteur[r]])} couleur`).join(", ") : v("…")) + ".") +
+      bulle("B", `« Je pose ${j ? [0, 1, 2].map((r) => `${v(j.lecteur(r).toLowerCase())} sur le ${ROMAIN[r]}`).join(", ") : v("…")}. »`),
+    piege: "Un mauvais badge posé plus d'1 s = erreur." });
+  // SYNCHRO
+  const n = etat ? etat.syn || 0 : 0;
+  blocs.push({ i: 4, voitA: "rien de spécial : A garde les mains sur les boutons", voitB: "la couleur à faire appuyer + un curseur qui va et vient au-dessus d'une zone (fiche 1)",
+    dialogue: (j ? [0, 1, 2] : [0]).map((k) =>
+      `<div class="${k < n ? "aide" : ""}">` +
+      bulle("B", `Manche ${k + 1} : « Prépare le ${v(j ? COULEURS[j.synchroCouleur[k]].toLowerCase() : "…")}… <b>TOP !</b> »` +
+            (j ? ` <span class="aide">(zone vers ${v(j.synchroZone[k] + " %")})</span>` : "") + (k < n ? " ✓" : "")) +
+      geste("A appuie sur ce bouton au moment du TOP.") + "</div>").join(""),
+    piege: "Mauvaise couleur ou appui hors de la zone = erreur. Annoncez le TOP un peu en avance, le temps que A réagisse." });
+
+  $("dialogues").innerHTML = "<h2>Module par module</h2>" + blocs.map((b) => `<div class="module">
+    <div class="tete"><span class="nom">${b.i + 1}. ${MODULES[b.i]}</span>${etiquette(b.i)}</div>
+    <div class="deux"><div class="voit"><b class="qui" style="color:var(--eqA)">A VOIT</b>${b.voitA}</div>
+                      <div class="voit"><b class="qui" style="color:var(--eqB)">B VOIT</b>${b.voitB}</div></div>
+    ${b.dialogue}<div class="piege">⚠ ${b.piege}</div></div>`).join("");
+}
+
+// ------------------------------------------------------------ journal
+function noter(texte) {
+  const t = etat && etat.e === 1 ? mmss(DUREE_PARTIE_S - etat.s) : "--:--";
+  journal.unshift(`<div><span class="t">${t}</span>${texte}</div>`);
+  journal = journal.slice(0, 80);
+  $("journal").innerHTML = journal.join("");
+}
+
+function suivreEvenements() {
+  const a = precedent, b = etat;
+  if (!b) return;
+  if (!a || a.e !== b.e) {
+    if (b.e === 1 && !a) noter("Connecté en cours de partie.");
+    else if (b.e === 1 && a.e !== 1) { journal = []; noter("La partie commence."); }
+    if (b.e === 2) noter("💥 BOOM ! La bombe a explosé.");
+    if (b.e === 3) noter(`🎉 Bombe désamorcée en ${mmss(DUREE_PARTIE_S - b.s)}.`);
+  }
+  if (a && b.e === 1 && a.e === 1) {
+    if (b.err > a.err) noter(`<b style="color:#ff9b8a">Erreur ${b.err} / ${MAX_ERREURS}</b>`);
+    for (let i = 0; i < 5; i++) if ((b.m & (1 << i)) && !(a.m & (1 << i))) noter(`✓ ${MODULES[i]} désamorcé.`);
+    if (b.ver && !a.ver) noter("Radio : signal verrouillé, le code s'affiche sur B.");
+    if ((b.syn || 0) > (a.syn || 0) && b.syn < 3) noter(`Synchro : manche ${b.syn} réussie.`);
+    if (a.b && !b.b) noter("⚠ La machine B ne répond plus.");
+    if (!a.b && b.b) noter("La machine B répond à nouveau.");
+  }
+  precedent = Object.assign({}, b);
+}
+
+function nouvelEtat(obj) {
+  etat = obj;
+  suivreEvenements();
+  afficher();
 }
 
 // ------------------------------------------------------------ Bluetooth
-function enFile(tache) {           // une seule operation Bluetooth a la fois
-  file = file.then(tache).catch((e) => console.warn(e));
-  return file;
-}
+function enFile(tache) { file = file.then(tache).catch((e) => console.warn(e)); return file; }
 
 function recu(type, dv) {
   const texte = new TextDecoder().decode(dv);
   try {
     const obj = JSON.parse(texte);
-    if (type === "etat") etat = obj; else partie = obj;
-    afficher();
+    if (type === "etat") nouvelEtat(obj); else { partieMachine = obj; afficher(); }
   } catch (e) {
-    // notification coupee (message trop long) : on relit la valeur complete
-    enFile(() => (type === "etat" ? cEtat : cPartie).readValue());
+    enFile(() => (type === "etat" ? cEtat : cPartie).readValue());   // message coupe : on relit en entier
   }
 }
 
@@ -261,13 +672,10 @@ async function connecter() {
   if (!navigator.bluetooth) { $("navigateur").hidden = false; return; }
   try {
     $("infoCo").textContent = "Recherche de « BINOME »…";
-    appareil = await navigator.bluetooth.requestDevice({
-      filters: [{ services: [SERVICE] }, { name: "BINOME" }], optionalServices: [SERVICE] });
+    appareil = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE] }, { name: "BINOME" }], optionalServices: [SERVICE] });
     appareil.addEventListener("gattserverdisconnected", deconnecte);
     await ouvrir();
-  } catch (e) {
-    $("infoCo").textContent = "Connexion annulée ou impossible (" + e.message + ").";
-  }
+  } catch (e) { $("infoCo").textContent = "Connexion annulée ou impossible (" + e.message + ")."; }
 }
 
 async function ouvrir() {
@@ -292,40 +700,59 @@ async function deconnecte() {
     try { await new Promise((r) => setTimeout(r, 1500)); await ouvrir(); return; } catch (e) { /* on reessaie */ }
   }
   $("infoCo").textContent = "Déconnecté. Appuie sur « Se reconnecter ».";
-  if (etat) { etat.a = 0; etat.b = 0; afficher(); }
+  if (etat) nouvelEtat(Object.assign({}, etat, { a: 0, b: 0 }));
 }
 
-// ------------------------------------------------------------ mode demo
+// ------------------------------------------------------------ mode demo (une vraie partie, jouee toute seule)
 function arreterDemo() { if (demo) { clearInterval(demo); demo = null; $("btnDemo").textContent = "Démo sans machine"; } }
 
 function lancerDemo() {
   if (demo) { arreterDemo(); return; }
-  partie = { g: 2718281, duree: 360, maxErr: 3, sym: "crane", cab: [[1, 5], [2, 7], [3, 8], [4, 6]], v: 217, disj: "HBHB",
-             p1: 37, p2: 62, code: "4719", flash: ["VERT", "ROUGE", "BLEU"], lect: ["ROUGE", "VERT", "BLEU"],
-             syn: [["BLEU", 37], ["ROUGE", 62], ["VERT", 18]] };
+  const g = 1 + Math.floor(Math.random() * 4e9);
+  const p = genererPartie(g);
+  partieMachine = null;
   let t = 0;
+  nouvelEtat({ a: 1, b: 1, g, gb: g, e: 0, s: DUREE_PARTIE_S, err: 0, m: 0, sig: 0, ver: 0, bad: 0, syn: 0, eb: 0 });
   demo = setInterval(() => {
     t++;
-    const s = Math.max(0, 360 - t * 3);
-    const m = (t > 12 ? 1 : 0) | (t > 30 ? 2 : 0) | (t > 55 ? 4 : 0) | (t > 70 ? 8 : 0) | (t > 90 ? 16 : 0);
-    etat = { a: 1, b: 1, g: 2718281, gb: 2718281, e: t > 90 ? 3 : 1, s, err: t > 40 ? 1 : 0, m,
-             sig: Math.min(100, 20 + t * 2), ver: t > 52 ? 1 : 0, bad: t > 70 ? 1 : 0, syn: Math.min(3, Math.floor((t - 72) / 6)) < 0 ? 0 : Math.min(3, Math.floor((t - 72) / 6)), eb: 0 };
-    afficher();
-    if (t > 100) t = 0;
-  }, 400);
+    const e = t < 4 ? 0 : (t > 150 ? 3 : 1);
+    const s = Math.max(0, DUREE_PARTIE_S - Math.max(0, t - 4) * 2);
+    const m = (t > 30 ? 1 : 0) | (t > 55 ? 2 : 0) | (t > 95 ? 4 : 0) | (t > 115 ? 8 : 0) | (t > 150 ? 16 : 0);
+    const syn = t > 150 ? 3 : t > 140 ? 2 : t > 128 ? 1 : 0;
+    const sig = t < 60 ? 10 : Math.min(100, Math.round(10 + (t - 60) * 4 + 8 * Math.sin(t / 2)));
+    nouvelEtat({ a: 1, b: 1, g, gb: g, e, s, err: (t > 45 ? 1 : 0) + (t > 120 ? 1 : 0), m, sig, ver: t > 84 ? 1 : 0, bad: t > 115 ? 1 : 0, syn, eb: 0 });
+    if (t > 165) { t = 0; }
+  }, 500);
   $("btnDemo").textContent = "Arrêter la démo";
-  $("infoCo").textContent = "Mode démo : fausse partie, juste pour voir.";
+  $("infoCo").textContent = `Mode démo : une partie inventée (n° ${g}), jouée toute seule.`;
 }
 
+// ------------------------------------------------------------ boutons, onglets, animations
 $("btnConnecter").addEventListener("click", connecter);
 $("btnDemo").addEventListener("click", lancerDemo);
 $("btnSolutions").addEventListener("click", () => {
   solutionsVisibles = !solutionsVisibles;
   $("btnSolutions").textContent = solutionsVisibles ? "Cacher les solutions" : "Montrer les solutions";
-  afficherModules();
+  afficher();
 });
+document.querySelectorAll("nav.onglets button[data-vue]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.onglets button[data-vue]").forEach((x) => x.classList.toggle("actif", x === b));
+  document.querySelectorAll(".vue").forEach((v) => v.classList.toggle("active", v.id === "vue-" + b.dataset.vue));
+}));
 if (!navigator.bluetooth) $("navigateur").hidden = false;
+let derniereImage = 0;
+(function animer() {
+  const t = performance.now();
+  if (t - derniereImage > 50) {          // 20 images par seconde suffisent (economise la batterie)
+    derniereImage = t;
+    dessinerManometre(t);
+    dessinerLampes(t);
+    animerCurseur(t);
+  }
+  requestAnimationFrame(animer);
+})();
 afficher();
+}
 </script>
 </body>
 </html>
